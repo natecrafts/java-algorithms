@@ -13,7 +13,6 @@
  *     }
  * }
  */
-
 class Solution {
     public int kthSmallest(TreeNode root, int k) {
         ArrayDeque<TreeNode> st = new ArrayDeque<>();

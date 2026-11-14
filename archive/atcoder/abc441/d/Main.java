@@ -68,7 +68,6 @@ public class Main {
                 this.v = v;
                 this.w = w;
             }
-
         }
 
         static class State {
@@ -83,15 +82,9 @@ public class Main {
             }
 
             public String toString() {
-                return "State{" +
-                        "u=" + u +
-                        ", d=" + d +
-                        ", c=" + c +
-                        '}';
+                return "State{" + "u=" + u + ", d=" + d + ", c=" + c + '}';
             }
-
         }
-
     }
 
     static class InputReader {
@@ -147,7 +140,5 @@ public class Main {
         public static boolean isWhitespace(int c) {
             return c == ' ' || c == '\n' || c == '\r' || c == '\t' || c == -1;
         }
-
     }
 }
-

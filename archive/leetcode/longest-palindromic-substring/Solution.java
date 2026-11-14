@@ -2,7 +2,7 @@ class Solution {
     public String longestPalindrome(String s) {
         int n = s.length();
         int maxLength = 1;
-        int[] bestSubstring = new int[]{0, 0};
+        int[] bestSubstring = new int[] {0, 0};
         for (int mid = 0; mid < n; mid++) {
             int left = mid - 1;
             int right = mid + 1;

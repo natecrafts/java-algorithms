@@ -49,7 +49,6 @@ public class Main {
                 if (preSum[i + 1] == target) {
                     prefixes.add(i);
                 }
-
             }
             for (int i = n - 1; i > -1; i--) {
                 if (sufSum[i] == target) {
@@ -79,7 +78,6 @@ public class Main {
             }
             out.println(ans);
         }
-
     }
 
     static class InputReader {
@@ -135,6 +133,5 @@ public class Main {
         public static boolean isWhitespace(int c) {
             return c == ' ' || c == '\n' || c == '\r' || c == '\t' || c == -1;
         }
-
     }
 }

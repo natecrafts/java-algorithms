@@ -1,3 +1,7 @@
 plugins {
     id 'java'
 }
+
+dependencies {
+    implementation files('./lib/CHelper-4.6.0.jar')
+}

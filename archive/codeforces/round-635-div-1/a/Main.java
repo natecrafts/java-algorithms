@@ -1,16 +1,12 @@
-import java.io.PrintWriter;
-import java.io.IOException;
 import java.io.BufferedReader;
+import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
-import java.util.Arrays;
-import java.util.ArrayDeque;
+import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Random;
 import java.util.StringTokenizer;
-import java.util.TreeMap;
-import java.util.TreeSet;
 
 public class Main {
     static final boolean MULTITEST = false;
@@ -44,12 +40,13 @@ public class Main {
             // - gaining treeSize - 1
             // Important to think about this in isolation to
             // the decision on each node.
-            Collections.sort(order, (Integer i, Integer j) -> {
-                    Node u = nodes[i];
-                    Node v = nodes[j];
-                    return Integer.compare(u.treeSize - u.depth,
-                                           v.treeSize - v.depth);
-                });
+            Collections.sort(
+                    order,
+                    (Integer i, Integer j) -> {
+                        Node u = nodes[i];
+                        Node v = nodes[j];
+                        return Integer.compare(u.treeSize - u.depth, v.treeSize - v.depth);
+                    });
 
             for (int i = k; i < n; i++) {
                 int u = order.get(i);

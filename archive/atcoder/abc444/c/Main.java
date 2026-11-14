@@ -2,10 +2,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.io.PrintWriter;
-import java.util.AbstractMap;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Map;
 import java.util.Random;
 import java.util.TreeMap;
 
@@ -86,7 +84,6 @@ public class Main {
             }
             return true;
         }
-
     }
 
     static class InputReader {
@@ -142,7 +139,6 @@ public class Main {
         public static boolean isWhitespace(int c) {
             return c == ' ' || c == '\n' || c == '\r' || c == '\t' || c == -1;
         }
-
     }
 
     static class ArrayUtil {
@@ -160,7 +156,5 @@ public class Main {
                 a[j] = tmp;
             }
         }
-
     }
 }
-

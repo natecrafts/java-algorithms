@@ -22,8 +22,8 @@ public class Main {
 
     static class C2026 {
         public void solve(int testNumber, InputReader in, PrintWriter out) {
-            final int MAX = 1_0_000_000;  // sqrt(1e7)
-            final int MAX_SQRT = 3163;  // sqrt(1e7)
+            final int MAX = 1_0_000_000; // sqrt(1e7)
+            final int MAX_SQRT = 3163; // sqrt(1e7)
             int n = in.nextInt();
             int[] sq = new int[MAX_SQRT + 1];
             int[] cnt = new int[MAX + 1];
@@ -52,7 +52,6 @@ public class Main {
             }
             out.println(buf);
         }
-
     }
 
     static class InputReader {
@@ -108,7 +107,5 @@ public class Main {
         public static boolean isWhitespace(int c) {
             return c == ' ' || c == '\n' || c == '\r' || c == '\t' || c == -1;
         }
-
     }
 }
-

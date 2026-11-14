@@ -75,7 +75,7 @@ class Solver {
     void dfs(int u) {
         mark[u] = 1;
         for (int v : adj.get(u)) {
-            if (mark[v] == 1) {  // back-edge
+            if (mark[v] == 1) { // back-edge
                 invalid = true;
                 return;
             } else if (mark[v] == 0) {

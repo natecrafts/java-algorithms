@@ -13,10 +13,9 @@
  *     }
  * }
  */
-
 class Solution {
     public boolean isValidBST(TreeNode root) {
-        if(root == null) return true;
+        if (root == null) return true;
         return check(root, Long.MIN_VALUE, Long.MAX_VALUE);
     }
 
@@ -26,6 +25,6 @@ class Solution {
             return false;
         }
         return check(root.left, lowBound, (long) root.val - 1)
-            && check(root.right, (long) root.val + 1, highBound);
+                && check(root.right, (long) root.val + 1, highBound);
     }
 }

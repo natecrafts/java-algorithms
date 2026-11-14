@@ -1,6 +1,6 @@
 import java.io.PrintWriter;
-import java.util.Arrays;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Random;
 import java.util.Scanner;
 import java.util.stream.Collectors;
@@ -105,10 +105,7 @@ public class Main {
                 int dY = maxY - minY;
                 // This could be negative if the order of points is
                 // the opposite (clockwise or counter-clockwise)
-                int sum = pSum[maxX][maxY]
-                        - pSum[maxX][minY]
-                        - pSum[minX][maxY]
-                        + pSum[minX][minY];
+                int sum = pSum[maxX][maxY] - pSum[maxX][minY] - pSum[minX][maxY] + pSum[minX][minY];
                 if (sum == dX * dY) {
                     int dx = xC.getValue(maxX) - xC.getValue(minX) + 1;
                     int dy = yC.getValue(maxY) - yC.getValue(minY) + 1;
@@ -187,11 +184,11 @@ public class Main {
     static Point[] parsePoints(Scanner in) {
         ArrayList<Point> points = new ArrayList<>();
         while (in.hasNext()) {
-            Integer[] coords = Arrays.asList(in.next().split(","))
-                .stream()
-                .map(Integer::parseInt)
-                .collect(Collectors.toList())
-                .toArray(new Integer[0]);
+            Integer[] coords =
+                    Arrays.asList(in.next().split(",")).stream()
+                            .map(Integer::parseInt)
+                            .collect(Collectors.toList())
+                            .toArray(new Integer[0]);
             points.add(new Point(coords[0], coords[1]));
         }
         return points.toArray(new Point[0]);

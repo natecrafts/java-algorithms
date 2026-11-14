@@ -1,11 +1,9 @@
-import java.io.PrintWriter;
-import java.io.IOException;
 import java.io.BufferedReader;
+import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.io.PrintWriter;
 import java.util.Arrays;
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.StringTokenizer;
 
 public class Main {
@@ -32,7 +30,7 @@ public class Main {
 
                 while (bi < ci) {
                     int b = sieve.primes[bi];
-                    long res = 1L * a * a * b;  // <= 10^6 * 10^6 * 10^6
+                    long res = 1L * a * a * b; // <= 10^6 * 10^6 * 10^6
                     // out.println("b = " + b);
                     if (res > n) {
                         ci--;
@@ -40,12 +38,12 @@ public class Main {
                     }
                     int c = sieve.primes[ci];
                     // out.println("c = " + c);
-                    res *= c;  // <= 10^12 * 10^6 since res <= n <= 10^12
+                    res *= c; // <= 10^12 * 10^6 since res <= n <= 10^12
                     if (res > n) {
                         ci--;
                         continue;
                     }
-                    res *= c;  // <= 10^12 * 10^6 since res <= n <= 10^12
+                    res *= c; // <= 10^12 * 10^6 since res <= n <= 10^12
                     if (res > n) {
                         ci--;
                         continue;

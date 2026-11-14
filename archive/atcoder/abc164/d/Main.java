@@ -37,7 +37,7 @@ public class Main {
             // If both sums are congruent modulo 2019, the different will be
             // divisible by 2019 and the sum of the subarray a[left:right] will
             // also be divisible by 2019.
-            cnt[0] = 1;  // base case of right == n-1
+            cnt[0] = 1; // base case of right == n-1
             int powerTen = 1;
             int sum = 0;
             long ans = 0;
@@ -60,7 +60,6 @@ public class Main {
         int modMul(int a, int b) {
             return (int) ((long) a * b % MOD);
         }
-
     }
 
     static class InputReader {
@@ -109,7 +108,5 @@ public class Main {
         public static boolean isWhitespace(int c) {
             return c == ' ' || c == '\n' || c == '\r' || c == '\t' || c == -1;
         }
-
     }
 }
-

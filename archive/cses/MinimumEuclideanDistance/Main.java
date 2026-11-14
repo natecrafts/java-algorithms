@@ -1,12 +1,7 @@
-import java.io.PrintWriter;
 import java.io.IOException;
-import java.io.BufferedReader;
 import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.util.ArrayList;
+import java.io.PrintWriter;
 import java.util.Arrays;
-import java.util.Collections;
-import java.util.StringTokenizer;
 import java.util.TreeSet;
 
 public class Main {
@@ -20,25 +15,28 @@ public class Main {
             }
 
             // Sort by x
-            Arrays.sort(ps, (long[] a, long[] b) -> {
-                int cmpX = Long.compare(a[0], b[0]);
-                if (cmpX == 0) {
-                    return Long.compare(a[1], b[1]);
-                }
-                return cmpX;
-            });
+            Arrays.sort(
+                    ps,
+                    (long[] a, long[] b) -> {
+                        int cmpX = Long.compare(a[0], b[0]);
+                        if (cmpX == 0) {
+                            return Long.compare(a[1], b[1]);
+                        }
+                        return cmpX;
+                    });
 
-            TreeSet<long[]> s = new TreeSet<>((long[] a, long[] b) -> {
-                int cmpY = Long.compare(a[1], b[1]);
-                if (cmpY == 0) {
-                    return Long.compare(a[0], b[0]);
-                }
-                return cmpY;
-            });
+            TreeSet<long[]> s =
+                    new TreeSet<>((long[] a, long[] b) -> {
+                        int cmpY = Long.compare(a[1], b[1]);
+                        if (cmpY == 0) {
+                            return Long.compare(a[0], b[0]);
+                        }
+                        return cmpY;
+                    });
 
             long d2 = dist2(ps[0], ps[1]);
             // Sentinel point to find all points with y in range.
-            long[] st = new long[]{Long.MIN_VALUE, Long.MIN_VALUE};
+            long[] st = new long[] {Long.MIN_VALUE, Long.MIN_VALUE};
 
             for (long[] p : ps) {
                 long d = (long) Math.sqrt(d2);
@@ -48,9 +46,7 @@ public class Main {
                 // It can be proven that there are at most a constant number
                 // (8) of such points.
                 st[1] = minY;
-                for (long[] q = s.higher(st);
-                     q != null && q[1] <= p[1] + d;
-                     q = s.higher(q)) {
+                for (long[] q = s.higher(st); q != null && q[1] <= p[1] + d; q = s.higher(q)) {
                     if (q[0] < p[0] - d) {
                         s.remove(q);
                         continue;

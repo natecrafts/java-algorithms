@@ -36,7 +36,7 @@ public class Main {
     }
 
     static int part2(ArrayList<Rot> rots) {
-        int cur = 50;  // [-100, 99]
+        int cur = 50; // [-100, 99]
         int ans = 0;
         for (Rot r : rots) {
             ans += r.n / 100;
@@ -66,7 +66,10 @@ public class Main {
         return ans;
     }
 
-    enum Dir { L, R }
+    enum Dir {
+        L,
+        R
+    }
 
     static class Rot {
         Dir d;

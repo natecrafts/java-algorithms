@@ -6,9 +6,6 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.io.PrintWriter;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
 import java.util.StringTokenizer;
 
 public class Main {
@@ -34,7 +31,7 @@ public class Main {
                         same = false;
                         numDifferentSegments++;
                     }
-                } else {  // a[i] == b[i]
+                } else { // a[i] == b[i]
                     if (!same) {
                         same = true;
                     }
@@ -50,8 +47,7 @@ public class Main {
             for (int i = 0; i < c.length; i++) {
                 if (c[i] == 'G') {
                     a[i] = 0;
-                }
-                else {
+                } else {
                     a[i] = 1;
                 }
             }

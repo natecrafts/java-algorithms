@@ -130,16 +130,13 @@ public class Main {
 
         boolean overlaps(Range other) {
             return (other.first <= first && first <= other.last)
-                || (other.first <= last && last <= other.last)
-                || (first <= other.first && other.first <= last)
-                || (first <= other.last && other.last <= last);
+                    || (other.first <= last && last <= other.last)
+                    || (first <= other.first && other.first <= last)
+                    || (first <= other.last && other.last <= last);
         }
 
         Range merge(Range other) {
-            return new Range(
-                    Math.min(this.first, other.first),
-                    Math.max(this.last, other.last)
-            );
+            return new Range(Math.min(this.first, other.first), Math.max(this.last, other.last));
         }
 
         @Override

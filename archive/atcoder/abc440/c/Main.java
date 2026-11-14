@@ -16,8 +16,7 @@ public class Main {
         PrintWriter out = new PrintWriter(outputStream);
         CStripedHorse solver = new CStripedHorse();
         int testCount = Integer.parseInt(in.next());
-        for (int i = 1; i <= testCount; i++)
-            solver.solve(i, in, out);
+        for (int i = 1; i <= testCount; i++) solver.solve(i, in, out);
         out.close();
     }
 
@@ -58,7 +57,6 @@ public class Main {
                 return (pSum[2 * w] - pSum[start]) + pSum[end - 2 * w];
             }
         }
-
     }
 
     static class InputReader {
@@ -129,6 +127,5 @@ public class Main {
         public static boolean isWhitespace(int c) {
             return c == ' ' || c == '\n' || c == '\r' || c == '\t' || c == -1;
         }
-
     }
 }

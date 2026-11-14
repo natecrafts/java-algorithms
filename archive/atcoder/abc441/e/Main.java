@@ -37,7 +37,7 @@ public class Main {
             // Count the number of prefixes with a specific sum. Since the
             // sum is in the range [-n, n], offset the Fenwick tree with +n.
             FenwickTree ft = new FenwickTree(2 * n + 1);
-            ft.add(n, 1);  // empty segment with sum = 0
+            ft.add(n, 1); // empty segment with sum = 0
             int rightSum = 0;
             long ans = 0;
             for (int r = 0; r < n; r++) {
@@ -151,6 +151,5 @@ public class Main {
         public static boolean isWhitespace(int c) {
             return c == ' ' || c == '\n' || c == '\r' || c == '\t' || c == -1;
         }
-
     }
 }

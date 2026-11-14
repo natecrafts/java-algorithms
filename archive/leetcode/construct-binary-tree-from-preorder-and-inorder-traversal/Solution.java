@@ -13,7 +13,6 @@
  *     }
  * }
  */
-
 class Solution {
     int preorderId;
     int n;

@@ -29,9 +29,9 @@ public class Main {
         }
 
         private void solveCase(InputReader in, PrintWriter out) {
-            int n = in.nextInt();  // Total number of elves
-            int m = in.nextInt();  // Number of elves alive after the process
-            int k = n - m;         // Number of elves killed after the process
+            int n = in.nextInt(); // Total number of elves
+            int m = in.nextInt(); // Number of elves alive after the process
+            int k = n - m; // Number of elves killed after the process
             DXmasOrHysteria.Elf[] a = new DXmasOrHysteria.Elf[n];
             for (int i = 0; i < n; i++) {
                 a[i] = new DXmasOrHysteria.Elf(i + 1, in.nextInt());
@@ -83,7 +83,10 @@ public class Main {
             //   Otherwise, it can still attack afterward.
             // - For m == 0, always let the smaller attack the larger.
             //   This is because the largest elf needs to participate in multiple attacks.
-            Arrays.sort(a, (DXmasOrHysteria.Elf x, DXmasOrHysteria.Elf y) -> -Integer.compare(x.val, y.val));
+            Arrays.sort(
+                    a,
+                    (DXmasOrHysteria.Elf x, DXmasOrHysteria.Elf y) ->
+                            -Integer.compare(x.val, y.val));
             if (m > 0) {
                 out.println(k);
                 for (int i = 0; i < n - 2 * m; i++) {
@@ -125,9 +128,7 @@ public class Main {
                 this.id = id;
                 this.val = val;
             }
-
         }
-
     }
 
     static class InputReader {
@@ -183,6 +184,5 @@ public class Main {
         public static boolean isWhitespace(int c) {
             return c == ' ' || c == '\n' || c == '\r' || c == '\t' || c == -1;
         }
-
     }
 }

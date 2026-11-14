@@ -1,5 +1,4 @@
 import java.io.PrintWriter;
-import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Scanner;
@@ -23,8 +22,8 @@ public class Main {
         out.close();
     }
 
-    static int[] dr = {-1, -1, -1,  0, 0,  1, 1, 1};
-    static int[] dc = {-1,  0,  1, -1, 1, -1, 0, 1};
+    static int[] dr = {-1, -1, -1, 0, 0, 1, 1, 1};
+    static int[] dc = {-1, 0, 1, -1, 1, -1, 0, 1};
 
     static boolean isGoodCell(char[][] g, int n, int m, int r, int c) {
         int numNeighbors = 0;

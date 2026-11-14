@@ -1,12 +1,7 @@
-import java.io.PrintWriter;
 import java.io.IOException;
-import java.io.BufferedReader;
 import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.util.ArrayList;
+import java.io.PrintWriter;
 import java.util.Arrays;
-import java.util.Collections;
-import java.util.StringTokenizer;
 import java.util.TreeSet;
 
 public class Main {
@@ -19,21 +14,24 @@ public class Main {
             }
 
             // Sort by x
-            Arrays.sort(ps, (Point a, Point b) -> {
-                int cmpX = Integer.compare(a.x, b.x);
-                if (cmpX == 0) {
-                    return Integer.compare(a.y, b.y);
-                }
-                return cmpX;
-            });
+            Arrays.sort(
+                    ps,
+                    (Point a, Point b) -> {
+                        int cmpX = Integer.compare(a.x, b.x);
+                        if (cmpX == 0) {
+                            return Integer.compare(a.y, b.y);
+                        }
+                        return cmpX;
+                    });
 
-            TreeSet<Point> s = new TreeSet<>((Point a, Point b) -> {
-                int cmpY = Integer.compare(a.y, b.y);
-                if (cmpY == 0) {
-                    return Integer.compare(a.x, b.x);
-                }
-                return cmpY;
-            });
+            TreeSet<Point> s =
+                    new TreeSet<>((Point a, Point b) -> {
+                        int cmpY = Integer.compare(a.y, b.y);
+                        if (cmpY == 0) {
+                            return Integer.compare(a.x, b.x);
+                        }
+                        return cmpY;
+                    });
 
             int id1 = 0;
             int id2 = 1;
@@ -47,8 +45,8 @@ public class Main {
                 // It can be proven that there are at most a constant number
                 // (8) of such points.
                 for (Point q = s.higher(new Point(Integer.MIN_VALUE, minY, -1));
-                     q != null && q.y <= p.y + d;
-                     q = s.higher(q)) {
+                        q != null && q.y <= p.y + d;
+                        q = s.higher(q)) {
                     if (q.x < p.x - d) {
                         s.remove(q);
                         continue;

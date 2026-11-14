@@ -37,12 +37,12 @@ public class Main {
                 int digit = digits[i];
                 // digits[i] starts a new number
                 dp[i + 1][digit % 8] = true;
-                prev[i + 1][digit % 8] = new int[]{-1, digit};
+                prev[i + 1][digit % 8] = new int[] {-1, digit};
                 // do not append digits[i] to any number
                 for (int r = 0; r < 8; r++) {
                     if (dp[i][r]) {
                         dp[i + 1][r] = true;
-                        prev[i + 1][r] = new int[]{r, -1};
+                        prev[i + 1][r] = new int[] {r, -1};
                     }
                 }
                 // append digits[i] to some number
@@ -52,7 +52,7 @@ public class Main {
                         nr += digit;
                         nr %= 8;
                         dp[i + 1][nr] = true;
-                        prev[i + 1][nr] = new int[]{r, digit};
+                        prev[i + 1][nr] = new int[] {r, digit};
                     }
                 }
             }
@@ -78,7 +78,6 @@ public class Main {
             sb.reverse();
             out.println(sb);
         }
-
     }
 
     static class InputReader {
@@ -127,6 +126,5 @@ public class Main {
         public static boolean isWhitespace(int c) {
             return c == ' ' || c == '\n' || c == '\r' || c == '\t' || c == -1;
         }
-
     }
 }

@@ -1,9 +1,7 @@
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-
 import java.util.ArrayList;
 import java.util.Scanner;
-
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class Main {
     static class Record {
@@ -136,9 +134,6 @@ public class Main {
             time.append(nums.get(0).get(i));
             distance.append(nums.get(1).get(i));
         }
-        return new Record(
-            Long.parseLong(time.toString()),
-            Long.parseLong(distance.toString())
-        );
+        return new Record(Long.parseLong(time.toString()), Long.parseLong(distance.toString()));
     }
 }

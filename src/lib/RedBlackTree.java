@@ -9,17 +9,20 @@ class RedBlackTree {
     private int[] parent;
     private int[] left;
     private int[] right;
-    private boolean[] red;     // true=RED, false=BLACK
-    private int[] freeNext;    // free-list links
+    private boolean[] red; // true=RED, false=BLACK
+    private int[] freeNext; // free-list links
 
     private int root = -1;
-    private int size = 0;          // live nodes
-    private int nextIndex = 0;     // next unused index at the "end"
-    private int freeHead = -1;     // top of free-list
+    private int size = 0; // live nodes
+    private int nextIndex = 0; // next unused index at the "end"
+    private int freeHead = -1; // top of free-list
     private int capacity;
 
     // ---- construction ----
-    public RedBlackTree() { this(16); }
+    public RedBlackTree() {
+        this(16);
+    }
+
     public RedBlackTree(int initialCapacity) {
         if (initialCapacity < 1) initialCapacity = 1;
         capacity = Integer.highestOneBit(initialCapacity - 1) << 1;
@@ -27,11 +30,18 @@ class RedBlackTree {
     }
 
     // ---- public API ----
-    public int size() { return size; }
-    public boolean isEmpty() { return size == 0; }
+    public int size() {
+        return size;
+    }
+
+    public boolean isEmpty() {
+        return size == 0;
+    }
 
     /** Returns true if the key exists. */
-    public boolean containsKey(int key) { return findNode(key) != -1; }
+    public boolean containsKey(int key) {
+        return findNode(key) != -1;
+    }
 
     /** Get value or throw if missing. Use getOrDefault if you prefer. */
     public int get(int key) {
@@ -70,7 +80,8 @@ class RedBlackTree {
         }
         int z = newNode(key, value);
         parent[z] = y;
-        if (key < keys[y]) left[y] = z; else right[y] = z;
+        if (key < keys[y]) left[y] = z;
+        else right[y] = z;
 
         insertFixup(z);
         size++;
@@ -87,7 +98,7 @@ class RedBlackTree {
     }
 
     /** In-order visitor. */
-    public void forEach(java.util.function.BiConsumer<Integer,Integer> action) {
+    public void forEach(java.util.function.BiConsumer<Integer, Integer> action) {
         int cur = firstNode();
         while (cur != -1) {
             action.accept(keys[cur], values[cur]);
@@ -326,8 +337,13 @@ class RedBlackTree {
     }
 
     // ---- helpers ----
-    private boolean isRed(int i) { return i != -1 && red[i]; }
-    private boolean isBlack(int i) { return i == -1 || !red[i]; }
+    private boolean isRed(int i) {
+        return i != -1 && red[i];
+    }
+
+    private boolean isBlack(int i) {
+        return i == -1 || !red[i];
+    }
 
     private int minimum(int x) {
         while (left[x] != -1) x = left[x];
@@ -342,7 +358,8 @@ class RedBlackTree {
         }
         int y = parent[x];
         while (y != -1 && x == right[y]) {
-            x = y; y = parent[y];
+            x = y;
+            y = parent[y];
         }
         return y;
     }
@@ -409,9 +426,9 @@ class RedBlackTree {
         keys = Arrays.copyOf(keys, newCap);
         values = Arrays.copyOf(values, newCap);
         parent = growAndFill(parent, newCap, -1);
-        left   = growAndFill(left,   newCap, -1);
-        right  = growAndFill(right,  newCap, -1);
-        red    = Arrays.copyOf(red, newCap);
+        left = growAndFill(left, newCap, -1);
+        right = growAndFill(right, newCap, -1);
+        red = Arrays.copyOf(red, newCap);
         freeNext = growAndFill(freeNext, newCap, -1);
         capacity = newCap;
     }
@@ -432,6 +449,7 @@ class RedBlackTree {
         int bh = blackHeight(root);
         checkBlackHeight(root, 0, bh);
     }
+
     private void checkRec(int x) {
         if (x == -1) return;
         int l = left[x], r = right[x];
@@ -442,12 +460,16 @@ class RedBlackTree {
         if (r != -1 && parent[r] != x) throw new AssertionError("Bad parent (right)");
         if (l != -1 && keys[l] > keys[x]) throw new AssertionError("BST violated (left)");
         if (r != -1 && keys[r] < keys[x]) throw new AssertionError("BST violated (right)");
-        checkRec(l); checkRec(r);
+        checkRec(l);
+        checkRec(r);
     }
 
     private int blackHeight(int x) {
         int h = 0;
-        while (x != -1) { if (!red[x]) h++; x = left[x]; }
+        while (x != -1) {
+            if (!red[x]) h++;
+            x = left[x];
+        }
         return h;
         // assumes at least one path; used only for checking
     }

@@ -60,7 +60,7 @@ public class Main {
         }
 
         private int solve(ArrayList<DForbiddenList2.Gap> gaps, long[] p, int m, int x, int y) {
-            int gid1 = findUpperBoundGap(gaps, x);  // [1, m]
+            int gid1 = findUpperBoundGap(gaps, x); // [1, m]
             if (gid1 == 0) throw new AssertionError();
             if (gid1 == m) {
                 return x + y - 1;
@@ -122,9 +122,7 @@ public class Main {
             int last() {
                 return start + len - 1;
             }
-
         }
-
     }
 
     static class InputReader {
@@ -180,7 +178,6 @@ public class Main {
         public static boolean isWhitespace(int c) {
             return c == ' ' || c == '\n' || c == '\r' || c == '\t' || c == -1;
         }
-
     }
 
     static class ArrayUtil {
@@ -198,6 +195,5 @@ public class Main {
                 a[j] = tmp;
             }
         }
-
     }
 }

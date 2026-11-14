@@ -13,7 +13,6 @@
  *     }
  * }
  */
-
 class Solution {
     HashMap<TreeNode, Integer> height = new HashMap<>();
 

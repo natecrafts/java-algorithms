@@ -13,13 +13,12 @@
  *     }
  * }
  */
-
 class Solution {
     HashMap<TreeNode, TreeNode> maxNodeMap = new HashMap<>();
     HashMap<TreeNode, TreeNode> minNodeMap = new HashMap<>();
 
     public boolean isValidBST(TreeNode root) {
-        if(root == null) return true;
+        if (root == null) return true;
         boolean valid = true;
         if (root.left != null) {
             TreeNode leftMaxNode = getMaxNode(root.left);

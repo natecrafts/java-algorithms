@@ -1,20 +1,13 @@
 import java.io.BufferedReader;
+import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
-import java.io.IOException;
 import java.io.PrintWriter;
-import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.HashMap;
-import java.util.HashSet;
 import java.util.PriorityQueue;
 import java.util.Random;
 import java.util.StringTokenizer;
-import java.util.TreeMap;
-import java.util.TreeSet;
 
 public class Main {
     static final boolean MULTITEST = false;
@@ -65,9 +58,10 @@ public class Main {
         void dijkstra() {
             Arrays.fill(dist, INF);
             dist[0] = 0L;
-            PriorityQueue<Entry> pq = new PriorityQueue<>((Entry e1, Entry e2) -> {
-                return Long.compare(e1.d, e2.d);
-            });
+            PriorityQueue<Entry> pq =
+                    new PriorityQueue<>((Entry e1, Entry e2) -> {
+                        return Long.compare(e1.d, e2.d);
+                    });
             pq.add(new Entry(0, dist[0]));
             while (!pq.isEmpty()) {
                 Entry top = pq.poll();

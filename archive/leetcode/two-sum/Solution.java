@@ -5,7 +5,7 @@ class Solution {
             int x = nums[i];
             int y = target - x;
             if (s.containsKey(y)) {
-                return new int[]{s.get(y), i};
+                return new int[] {s.get(y), i};
             }
             s.put(x, i);
         }

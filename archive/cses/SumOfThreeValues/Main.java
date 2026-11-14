@@ -30,9 +30,11 @@ public class Main {
             for (int i = 0; i < n; i++) {
                 a[i] = new SumOfThreeValues.Element(i, in.nextInt());
             }
-            Arrays.sort(a, (SumOfThreeValues.Element e1, SumOfThreeValues.Element e2) -> {
-                return Integer.compare(e1.val, e2.val);
-            });
+            Arrays.sort(
+                    a,
+                    (SumOfThreeValues.Element e1, SumOfThreeValues.Element e2) -> {
+                        return Integer.compare(e1.val, e2.val);
+                    });
             List<Integer> ans = solve(n, t, a);
             if (ans == null) {
                 out.println("IMPOSSIBLE");
@@ -72,9 +74,7 @@ public class Main {
                 this.id = id;
                 this.val = val;
             }
-
         }
-
     }
 
     static class InputReader {

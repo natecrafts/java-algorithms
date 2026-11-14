@@ -8,8 +8,7 @@ class Solution {
             if ('A' <= c && c <= 'Z') {
                 t[m] = (char) (c - 'A' + 'a');
                 m++;
-            } else if ('a' <= c && c <= 'z' ||
-                       '0' <= c && c <= '9') {
+            } else if ('a' <= c && c <= 'z' || '0' <= c && c <= '9') {
                 t[m] = c;
                 m++;
             }

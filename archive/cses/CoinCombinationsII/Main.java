@@ -1,12 +1,6 @@
-import java.io.PrintWriter;
 import java.io.IOException;
-import java.io.BufferedReader;
 import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.util.Arrays;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.StringTokenizer;
+import java.io.PrintWriter;
 
 public class Main {
     static class Solver {
@@ -22,7 +16,7 @@ public class Main {
             dp[0] = 1;
             for (int i = 0; i < n; i++) {
                 for (int j = c[i]; j <= m; j++) {
-                    int d = j - c[i];  // >= 0
+                    int d = j - c[i]; // >= 0
                     dp[j] += dp[d];
                     if (dp[j] >= MOD) dp[j] -= MOD;
                 }

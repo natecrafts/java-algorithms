@@ -13,7 +13,6 @@
  *     }
  * }
  */
-
 class Solution {
     public int diameter = 0;
 

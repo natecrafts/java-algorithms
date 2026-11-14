@@ -1,18 +1,16 @@
-import java.io.PrintWriter;
-import java.io.IOException;
 import java.io.BufferedReader;
+import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
-import java.util.Arrays;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.LinkedList;
+import java.io.PrintWriter;
 import java.util.ArrayDeque;
+import java.util.Arrays;
 import java.util.StringTokenizer;
 
 public class Main {
     static int[] di = {0, 1, 0, -1};
     static int[] dj = {1, 0, -1, 0};
+
     //                 R  D  L   U
 
     static class Dir {
@@ -74,18 +72,18 @@ public class Main {
                         }
                     } else if (cell == 'B') { // \
                         if ((prev.d == Dir.R && d == Dir.D)
-                            || (prev.d == Dir.D && d == Dir.R)
-                            || (prev.d == Dir.L && d == Dir.U)
-                            || (prev.d == Dir.U && d == Dir.L)) {
+                                || (prev.d == Dir.D && d == Dir.R)
+                                || (prev.d == Dir.L && d == Dir.U)
+                                || (prev.d == Dir.U && d == Dir.L)) {
                             // pass
                         } else {
                             addedCost = 1;
                         }
                     } else if (cell == 'C') { // /
                         if ((prev.d == Dir.R && d == Dir.U)
-                            || (prev.d == Dir.U && d == Dir.R)
-                            || (prev.d == Dir.L && d == Dir.D)
-                            || (prev.d == Dir.D && d == Dir.L)) {
+                                || (prev.d == Dir.U && d == Dir.R)
+                                || (prev.d == Dir.L && d == Dir.D)
+                                || (prev.d == Dir.D && d == Dir.L)) {
                             // pass
                         } else {
                             addedCost++;
@@ -175,4 +173,3 @@ public class Main {
         out.close();
     }
 }
-

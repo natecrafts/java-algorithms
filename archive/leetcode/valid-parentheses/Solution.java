@@ -7,9 +7,9 @@ class Solution {
         for (int i = 0; i < s.length(); i++) {
             char c = s.charAt(i);
             int closingIndex = closing.indexOf(c);
-            if (closingIndex == -1) {  // is opening
+            if (closingIndex == -1) { // is opening
                 stack.addLast(c);
-            } else {                   // is closing
+            } else { // is closing
                 if (stack.isEmpty()) {
                     return false;
                 }

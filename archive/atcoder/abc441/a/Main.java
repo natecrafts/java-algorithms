@@ -31,7 +31,6 @@ public class Main {
                 out.println("No");
             }
         }
-
     }
 
     static class InputReader {
@@ -87,7 +86,5 @@ public class Main {
         public static boolean isWhitespace(int c) {
             return c == ' ' || c == '\n' || c == '\r' || c == '\t' || c == -1;
         }
-
     }
 }
-

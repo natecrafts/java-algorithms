@@ -1,14 +1,10 @@
 // NOTE: This passes with Java 25.
 
-import java.io.PrintWriter;
 import java.io.IOException;
-import java.io.BufferedReader;
 import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.util.Arrays;
+import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.StringTokenizer;
 
 public class Main {
     static void solve(InputReader in, PrintWriter out) {
@@ -28,9 +24,11 @@ public class Main {
             events.add(new Event(x1, y1, y2, Event.Type.START));
             events.add(new Event(x2, y1, y2, Event.Type.END));
         }
-        Collections.sort(events, (e1, e2) -> {
-            return Integer.compare(e1.x, e2.x);
-        });
+        Collections.sort(
+                events,
+                (e1, e2) -> {
+                    return Integer.compare(e1.x, e2.x);
+                });
         final int MAX = 30000;
         IntervalTree it = new IntervalTree(MAX + 7);
         int ans = 0;
@@ -48,7 +46,10 @@ public class Main {
     }
 
     static class Event {
-        enum Type { START, END }
+        enum Type {
+            START,
+            END
+        }
 
         int x;
         int y1;
@@ -98,7 +99,7 @@ public class Main {
                 if (cntIncluding[node] != 0) {
                     yLength[node] = nodeTo - nodeFrom + 1;
                 } else {
-                    if (nodeFrom == nodeTo) {  // leaf
+                    if (nodeFrom == nodeTo) { // leaf
                         yLength[node] = 0;
                     } else {
                         yLength[node] = yLength[left(node)] + yLength[right(node)];
@@ -287,4 +288,3 @@ public class Main {
         out.close();
     }
 }
-

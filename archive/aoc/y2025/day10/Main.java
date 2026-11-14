@@ -2,11 +2,10 @@ import java.io.PrintWriter;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.stream.Collectors;
-import java.util.Scanner;
-import java.util.List;
 import java.util.HashSet;
-import java.util.function.BiFunction;
+import java.util.List;
+import java.util.Scanner;
+import java.util.stream.Collectors;
 
 public class Main {
     public static void main(String[] args) {
@@ -19,15 +18,15 @@ public class Main {
             String line = in.nextLine();
             String[] parts = line.split(" ");
             int nParts = parts.length;
-            char[] lights = parts[0]
-                .substring(1, parts[0].length() - 1)
-                .toCharArray();
-            List<Integer> voltages = Arrays.asList(parts[nParts - 1]
-                .substring(1, parts[nParts - 1].length() - 1)
-                .split(","))
-                .stream()
-                .map(Integer::parseInt)
-                .collect(Collectors.toList());
+            char[] lights = parts[0].substring(1, parts[0].length() - 1).toCharArray();
+            List<Integer> voltages =
+                    Arrays.asList(
+                                    parts[nParts - 1]
+                                            .substring(1, parts[nParts - 1].length() - 1)
+                                            .split(","))
+                            .stream()
+                            .map(Integer::parseInt)
+                            .collect(Collectors.toList());
 
             int nLights = lights.length;
             int[] onVal = new int[nLights];
@@ -38,12 +37,11 @@ public class Main {
             }
             ArrayList<ArrayList<Integer>> buttons = new ArrayList<>();
             for (int i = 1; i < nParts - 1; i++) {
-                ArrayList<Integer> button = Arrays.asList(parts[i]
-                    .substring(1, parts[i].length() - 1)
-                    .split(","))
-                    .stream()
-                    .map(Integer::parseInt)
-                    .collect(Collectors.toCollection(ArrayList::new));
+                ArrayList<Integer> button =
+                        Arrays.asList(parts[i].substring(1, parts[i].length() - 1).split(","))
+                                .stream()
+                                .map(Integer::parseInt)
+                                .collect(Collectors.toCollection(ArrayList::new));
                 buttons.add(button);
             }
             ans1 += solve1(onVal, buttons);
@@ -80,7 +78,7 @@ public class Main {
 
     /**
      * This is too slow.
-    **/
+     **/
     static int solve2Slow(int[] val, ArrayList<ArrayList<Integer>> buttons) {
         State start = new VoltageState(new int[val.length], 0);
         State end = new VoltageState(val, 0);
@@ -115,7 +113,7 @@ public class Main {
      * This is incorrect as the linear systems given in the input may have
      * infinitely many solutions, and Gauss does not guarantee to find the
      * optimal one.
-    **/
+     **/
     static int solve2(int[] val, ArrayList<ArrayList<Integer>> buttons) {
         int nRows = val.length;
         int nCols = buttons.size();
@@ -137,7 +135,7 @@ public class Main {
         return ans;
     }
 
-    static abstract class State {
+    abstract static class State {
         int[] val;
         int dist;
 
@@ -218,7 +216,7 @@ public class Main {
          * If there are infinitely many solutions, this returns a
          * particular solution where all free variables are set to zero.
          * @param a  First m columns are matrix A, last column is vector b.
-        **/
+         **/
         static Result solve(double[][] a) {
             final double EPS = 1e-9;
             final int INF = 2;

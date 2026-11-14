@@ -29,9 +29,11 @@ public class Main {
                 int id = i + 1;
                 h[i] = new BTrifecta.Horse(t, id);
             }
-            Arrays.sort(h, (BTrifecta.Horse h1, BTrifecta.Horse h2) -> {
-                return Integer.compare(h1.t, h2.t);
-            });
+            Arrays.sort(
+                    h,
+                    (BTrifecta.Horse h1, BTrifecta.Horse h2) -> {
+                        return Integer.compare(h1.t, h2.t);
+                    });
             out.println(h[0].id + " " + h[1].id + " " + h[2].id);
         }
 
@@ -43,9 +45,7 @@ public class Main {
                 this.t = t;
                 this.id = id;
             }
-
         }
-
     }
 
     static class InputReader {
@@ -101,6 +101,5 @@ public class Main {
         public static boolean isWhitespace(int c) {
             return c == ' ' || c == '\n' || c == '\r' || c == '\t' || c == -1;
         }
-
     }
 }

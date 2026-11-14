@@ -1,11 +1,8 @@
-import java.io.PrintWriter;
-import java.io.IOException;
 import java.io.BufferedReader;
+import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
-import java.util.Arrays;
-import java.util.ArrayList;
-import java.util.Collections;
+import java.io.PrintWriter;
 import java.util.StringTokenizer;
 
 public class Main {
@@ -18,9 +15,9 @@ public class Main {
             int mid = left + (right - left) / 2;
             send(out, "? " + mid);
             String reply = in.next();
-            if (reply.equals("YES")) {  // mid < x
+            if (reply.equals("YES")) { // mid < x
                 left = mid + 1;
-            } else {  // mid >= x
+            } else { // mid >= x
                 ans = mid;
                 right = mid - 1;
             }

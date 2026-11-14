@@ -5,9 +5,11 @@ class Solution {
         for (int i = 0; i < n; i++) {
             cars[i] = new Car(position[i], speed[i], target);
         }
-        Arrays.sort(cars, (Car c1, Car c2) -> {
-            return -Integer.compare(c1.position, c2.position);
-        });
+        Arrays.sort(
+                cars,
+                (Car c1, Car c2) -> {
+                    return -Integer.compare(c1.position, c2.position);
+                });
         final double EPS = 1e-9;
         double currentFleetTime = 0;
         int fleetSize = 0;

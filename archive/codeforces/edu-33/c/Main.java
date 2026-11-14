@@ -1,11 +1,10 @@
-import java.io.PrintWriter;
-import java.io.IOException;
 import java.io.BufferedReader;
+import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
-import java.util.Arrays;
+import java.io.PrintWriter;
 import java.util.ArrayList;
-import java.util.Collections;
+import java.util.Arrays;
 import java.util.StringTokenizer;
 
 public class Main {
@@ -40,19 +39,22 @@ public class Main {
 
                 int head = 0;
                 int tail = 0;
-                queue[tail] = s; tail++;
+                queue[tail] = s;
+                tail++;
 
                 int val = c[s];
 
                 while (head < tail) {
-                    int u = queue[head]; head++;
+                    int u = queue[head];
+                    head++;
 
                     for (int v : adj.get(u)) {
                         if (visited[v]) continue;
                         visited[v] = true;
 
                         val = Math.min(val, c[v]);
-                        queue[tail] = v; tail++;
+                        queue[tail] = v;
+                        tail++;
                     }
                 }
                 ans += val;

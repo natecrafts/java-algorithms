@@ -14,10 +14,7 @@ class Solution {
             int leftPrefixSum = curSum - k;
             int countLeft = countPrefixWithSum.getOrDefault(leftPrefixSum, 0);
             ans += countLeft;
-            countPrefixWithSum.put(
-                curSum,
-                countPrefixWithSum.getOrDefault(curSum, 0) + 1
-            );
+            countPrefixWithSum.put(curSum, countPrefixWithSum.getOrDefault(curSum, 0) + 1);
         }
         return ans;
     }

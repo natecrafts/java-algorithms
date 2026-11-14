@@ -11,11 +11,11 @@ public class Main {
         PrintWriter out = new PrintWriter(System.out);
         ArrayList<Point> ps = new ArrayList<>();
         while (in.hasNext()) {
-            Integer[] coords = Arrays.asList(in.next().split(","))
-                .stream()
-                .map(Integer::parseInt)
-                .collect(Collectors.toList())
-                .toArray(new Integer[0]);
+            Integer[] coords =
+                    Arrays.asList(in.next().split(",")).stream()
+                            .map(Integer::parseInt)
+                            .collect(Collectors.toList())
+                            .toArray(new Integer[0]);
             ps.add(new Point(coords[0], coords[1], coords[2], ps.size()));
         }
         ArrayList<Segment> segments = new ArrayList<>();
@@ -94,7 +94,6 @@ public class Main {
         public String toString() {
             return pi + " " + pj;
         }
-
     }
 
     static class DSU {

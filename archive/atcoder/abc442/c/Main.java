@@ -45,7 +45,6 @@ public class Main {
         long choose3(int n) {
             return Math.max((long) n * (n - 1) * (n - 2) / 6, 0);
         }
-
     }
 
     static class InputReader {
@@ -101,7 +100,5 @@ public class Main {
         public static boolean isWhitespace(int c) {
             return c == ' ' || c == '\n' || c == '\r' || c == '\t' || c == -1;
         }
-
     }
 }
-

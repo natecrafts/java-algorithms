@@ -1,8 +1,9 @@
 class Solution {
     public int[][] kClosest(int[][] points, int k) {
-        PriorityQueue<int[]> pq = new PriorityQueue<>((int[] p1, int[] p2) -> {
-            return Long.compare(dist(p1), dist(p2));
-        });
+        PriorityQueue<int[]> pq =
+                new PriorityQueue<>((int[] p1, int[] p2) -> {
+                    return Long.compare(dist(p1), dist(p2));
+                });
         for (int[] p : points) {
             pq.add(p);
         }

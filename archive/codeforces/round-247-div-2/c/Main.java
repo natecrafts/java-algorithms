@@ -1,11 +1,8 @@
-import java.io.PrintWriter;
-import java.io.IOException;
 import java.io.BufferedReader;
+import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
-import java.util.Arrays;
-import java.util.ArrayList;
-import java.util.Collections;
+import java.io.PrintWriter;
 import java.util.StringTokenizer;
 
 public class Main {
@@ -19,7 +16,7 @@ public class Main {
         //           with/without an edge weighted least d
         int[][] dp = new int[n + 1][2];
         dp[0][0] = 1;
-        dp[0][1] = 0;  // No edge so far, so no edge weighted at least d.
+        dp[0][1] = 0; // No edge so far, so no edge weighted at least d.
         for (int cur = 1; cur <= n; cur++) {
             for (int j = 1; j <= k; j++) {
                 int prev = cur - j;

@@ -43,7 +43,7 @@ public class Main {
             for (int i = n - 2; i > -1; i--) {
                 suf[i] = suf[i + 1] - a[i];
             }
-            long ans = suf[1];  // leave a[0]
+            long ans = suf[1]; // leave a[0]
             for (int i = 1; i < n; i++) {
                 long res = a[0] + pre[i - 1];
                 if (i < n - 1) {
@@ -53,7 +53,6 @@ public class Main {
             }
             out.println(ans);
         }
-
     }
 
     static class InputReader {
@@ -109,6 +108,5 @@ public class Main {
         public static boolean isWhitespace(int c) {
             return c == ' ' || c == '\n' || c == '\r' || c == '\t' || c == -1;
         }
-
     }
 }

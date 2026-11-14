@@ -64,12 +64,11 @@ public class Main {
     }
 
     static String[] safeSplit(String line) {
-        String[] parts = Arrays
-            .asList(line.split(" +"))
-            .stream()
-            .filter(part -> part.length() > 0)
-            .collect(Collectors.toList())
-            .toArray(new String[0]);
+        String[] parts =
+                Arrays.asList(line.split(" +")).stream()
+                        .filter(part -> part.length() > 0)
+                        .collect(Collectors.toList())
+                        .toArray(new String[0]);
         return parts;
     }
 

@@ -8,7 +8,6 @@
  *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
  * }
  */
-
 class Solution {
     public boolean hasCycle(ListNode head) {
         // https://cp-algorithms.com/others/tortoise_and_hare.html

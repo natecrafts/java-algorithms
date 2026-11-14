@@ -13,7 +13,6 @@
  *     }
  * }
  */
-
 class Solution {
     public int kthSmallest(TreeNode root, int k) {
         Solver solver = new Solver(k);

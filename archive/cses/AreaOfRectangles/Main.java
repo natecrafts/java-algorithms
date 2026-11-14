@@ -1,12 +1,8 @@
-import java.io.PrintWriter;
 import java.io.IOException;
-import java.io.BufferedReader;
 import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.util.Arrays;
+import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.StringTokenizer;
 
 public class Slow {
     static void solve(InputReader in, PrintWriter out) {
@@ -40,9 +36,11 @@ public class Slow {
             events.add(new Event(x1, y1, y2, Event.Type.START));
             events.add(new Event(x2, y1, y2, Event.Type.END));
         }
-        Collections.sort(events, (e1, e2) -> {
-            return Integer.compare(e1.x, e2.x);
-        });
+        Collections.sort(
+                events,
+                (e1, e2) -> {
+                    return Integer.compare(e1.x, e2.x);
+                });
         IntervalTree it = new IntervalTree(yMax + 7);
         long ans = 0;
         for (int i = 0; i < events.size() - 1; i++) {
@@ -59,7 +57,10 @@ public class Slow {
     }
 
     static class Event {
-        enum Type { START, END }
+        enum Type {
+            START,
+            END
+        }
 
         int x;
         int y1;
@@ -109,7 +110,7 @@ public class Slow {
                 if (cntIncluding[node] != 0) {
                     yLength[node] = nodeTo - nodeFrom + 1;
                 } else {
-                    if (nodeFrom == nodeTo) {  // leaf
+                    if (nodeFrom == nodeTo) { // leaf
                         yLength[node] = 0;
                     } else {
                         yLength[node] = yLength[left(node)] + yLength[right(node)];
@@ -298,4 +299,3 @@ public class Slow {
         out.close();
     }
 }
-

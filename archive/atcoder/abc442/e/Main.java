@@ -1,9 +1,8 @@
-import java.io.PrintWriter;
-import java.io.IOException;
 import java.io.BufferedReader;
+import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
-import java.util.Arrays;
+import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.StringTokenizer;
@@ -20,11 +19,13 @@ public class Main {
         for (int i = 0; i < n; i++) {
             order.add(i);
         }
-        Collections.sort(order, (Integer i, Integer j) -> {
-            Point p1 = pts[i];
-            Point p2 = pts[j];
-            return Geometry.comparePolar(p1, p2);
-        });
+        Collections.sort(
+                order,
+                (Integer i, Integer j) -> {
+                    Point p1 = pts[i];
+                    Point p2 = pts[j];
+                    return Geometry.comparePolar(p1, p2);
+                });
         int[] orderToId = new int[n];
         for (int i = 0; i < n; i++) {
             orderToId[order.get(i)] = i;
@@ -80,26 +81,26 @@ public class Main {
 
     static class Geometry {
         /**
-        * Cross product.
-        */
+         * Cross product.
+         */
         public static long cross(int x1, int y1, int x2, int y2) {
             return (long) x1 * y2 - (long) x2 * y1;
         }
 
         /**
-        * Cross product.
-        */
+         * Cross product.
+         */
         public static long cross(Point p1, Point p2) {
             return (long) p1.x * p2.y - (long) p2.x * p1.y;
         }
 
         /**
-        * Orientation of three points p1, p2, p3.
-        * Returns:
-        *   -1 if p3 is on the left of p1p2.
-        *   1 if p3 is on the right of p1p2.
-        *   0 if the three points are co-linear.
-        */
+         * Orientation of three points p1, p2, p3.
+         * Returns:
+         *   -1 if p3 is on the left of p1p2.
+         *   1 if p3 is on the right of p1p2.
+         *   0 if the three points are co-linear.
+         */
         public static int orient(Point p1, Point p2, Point p3) {
             // Calculate the cross product of (p2 - p1, p3 - p1)
             long crossProduct = cross(p2.x - p1.x, p2.y - p1.y, p3.x - p1.x, p3.y - p1.y);
@@ -109,10 +110,10 @@ public class Main {
         }
 
         /**
-        * Returns true if the point is in the upper half-plane.
-        * A point is considered in the upper half-plane if
-        * y > 0 or if it is on the positive x-axis (y == 0, x > 0).
-        */
+         * Returns true if the point is in the upper half-plane.
+         * A point is considered in the upper half-plane if
+         * y > 0 or if it is on the positive x-axis (y == 0, x > 0).
+         */
         public static boolean inUpperHalf(Point p) {
             if (p.x == 0 && p.y == 0) {
                 throw new AssertionError("Cannot get the upper half-plane of the origin.");
@@ -121,8 +122,8 @@ public class Main {
         }
 
         /**
-        * Points are sorted clockwise.
-        */
+         * Points are sorted clockwise.
+         */
         public static int comparePolar(Point p1, Point p2) {
             // Compare half-planes the points are in. Upper-half comes first.
             int half1 = inUpperHalf(p1) ? 0 : 1;

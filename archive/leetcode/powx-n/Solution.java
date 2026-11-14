@@ -3,7 +3,7 @@ class Solution {
         if (n == 0) return 1;
         int sgn = (n > 0) ? 1 : -1;
         double res = 1;
-        long e = Math.abs((long) n);  // careful with n == -2^31
+        long e = Math.abs((long) n); // careful with n == -2^31
         double cur = x;
         while (e > 0) {
             if ((e & 1) != 0) {

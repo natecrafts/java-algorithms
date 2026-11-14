@@ -37,7 +37,7 @@ class Solution {
                 }
                 clonedCur.neighbors.add(clonedNeighbor);
             }
-        }  
+        }
         return clones.get(node);
     }
 }

@@ -13,7 +13,6 @@
  *     }
  * }
  */
-
 class Solution {
     public boolean isBalanced(TreeNode root) {
         return traverse(root).isBalanced;

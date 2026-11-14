@@ -4,13 +4,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.util.ArrayDeque;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.Map;
 import java.util.StringTokenizer;
-import java.util.TreeMap;
-import java.util.TreeSet;
 
 public class Main {
     static void solve(InputReader in, PrintWriter out) {
@@ -31,7 +25,7 @@ public class Main {
             boolean done = false;
             for (int j = 0; j < m; j++) {
                 if (g[i][j] == '.') {
-                    fill(g, new int[]{i, j}, numEmpty - numToFill);
+                    fill(g, new int[] {i, j}, numEmpty - numToFill);
                     done = true;
                     break;
                 }
@@ -48,9 +42,7 @@ public class Main {
         }
     }
 
-    static final int[][] d = new int[][]{
-        {-1, 0}, {1, 0}, {0, -1}, {0, 1}
-    };
+    static final int[][] d = new int[][] {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
 
     static void replace(char[][] g, char c1, char c2) {
         int n = g.length;
@@ -83,7 +75,7 @@ public class Main {
                 if (!(0 <= nc && nc < m)) continue;
                 if (g[nr][nc] == '.') {
                     g[nr][nc] = '*';
-                    q.addLast(new int[]{nr, nc});
+                    q.addLast(new int[] {nr, nc});
                     count++;
                     if (count == k) return;
                 }

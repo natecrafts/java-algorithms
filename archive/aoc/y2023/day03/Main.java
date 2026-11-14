@@ -2,7 +2,6 @@ import java.util.ArrayList;
 import java.util.Map;
 import java.util.Scanner;
 import java.util.TreeMap;
-import java.lang.Character;
 
 public class Main {
     public static void main(String[] args) {
@@ -24,8 +23,8 @@ public class Main {
     }
 
     static int solvePart2(char[][] grid, ArrayList<Num> nums) {
-        TreeMap<Symbol, ArrayList<Num>> adjacentNumsOfGear = new TreeMap<>(
-                (symbol1, symbol2) -> {
+        TreeMap<Symbol, ArrayList<Num>> adjacentNumsOfGear =
+                new TreeMap<>((symbol1, symbol2) -> {
                     if (symbol1.row == symbol2.row) {
                         return Integer.compare(symbol1.col, symbol2.col);
                     }

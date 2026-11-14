@@ -5,9 +5,11 @@ class Solution {
         for (int i = 0; i < n; i++) {
             tasks.add(new Task(technique1[i], technique2[i]));
         }
-        Collections.sort(tasks, (Task a, Task b) -> {
-            return -Integer.compare(a.t1 - a.t2, b.t1 - b.t2);
-        });
+        Collections.sort(
+                tasks,
+                (Task a, Task b) -> {
+                    return -Integer.compare(a.t1 - a.t2, b.t1 - b.t2);
+                });
         long ans = 0;
         for (int i = 0; i < k; i++) {
             ans += tasks.get(i).t1;

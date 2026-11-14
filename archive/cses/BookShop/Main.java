@@ -1,12 +1,6 @@
-import java.io.PrintWriter;
 import java.io.IOException;
-import java.io.BufferedReader;
 import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.util.Arrays;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.StringTokenizer;
+import java.io.PrintWriter;
 
 public class Main {
     static class Solver {
@@ -29,9 +23,7 @@ public class Main {
                 for (int w = 0; w <= cap; w++) {
                     dp[i + 1][w] = dp[i][w];
                     if (w - weight[i] >= 0) {
-                        dp[i + 1][w] = Math.max(dp[i + 1][w],
-                                dp[i][w - weight[i]] + value[i]
-                        );
+                        dp[i + 1][w] = Math.max(dp[i + 1][w], dp[i][w - weight[i]] + value[i]);
                     }
                 }
             }

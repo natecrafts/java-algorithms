@@ -3,7 +3,6 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.io.PrintWriter;
 import java.util.ArrayList;
-import java.util.Map;
 import java.util.TreeMap;
 
 /**
@@ -70,7 +69,8 @@ public class Main {
             out.println(ans);
         }
 
-        private long countTriplets(int n, ArrayList<Integer> px, ArrayList<Integer> py, ArrayList<Integer> pz) {
+        private long countTriplets(
+                int n, ArrayList<Integer> px, ArrayList<Integer> py, ArrayList<Integer> pz) {
             long res = 0;
             for (int p : py) {
                 int left = 0;
@@ -119,7 +119,6 @@ public class Main {
             if (pos == -1) return 0;
             return a.size() - pos;
         }
-
     }
 
     static class InputReader {
@@ -175,6 +174,5 @@ public class Main {
         public static boolean isWhitespace(int c) {
             return c == ' ' || c == '\n' || c == '\r' || c == '\t' || c == -1;
         }
-
     }
 }

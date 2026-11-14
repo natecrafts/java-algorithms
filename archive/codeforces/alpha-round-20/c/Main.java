@@ -1,12 +1,12 @@
-import java.io.PrintWriter;
-import java.io.IOException;
 import java.io.BufferedReader;
+import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
-import java.util.Arrays;
+import java.io.PrintWriter;
 import java.util.ArrayList;
-import java.util.Comparator;
+import java.util.Arrays;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.PriorityQueue;
 import java.util.StringTokenizer;
 
@@ -57,12 +57,14 @@ public class Main {
             long[] dist = new long[n];
             int[] parent = new int[n];
             Arrays.fill(dist, INF);
-            PriorityQueue<State> q = new PriorityQueue<>(new Comparator<State>() {
-                @Override
-                public int compare(State a, State b) {
-                    return Long.compare(a.d, b.d);
-                }
-            });
+            PriorityQueue<State> q =
+                    new PriorityQueue<>(
+                            new Comparator<State>() {
+                                @Override
+                                public int compare(State a, State b) {
+                                    return Long.compare(a.d, b.d);
+                                }
+                            });
             dist[s] = 0;
             parent[s] = -1;
             q.add(new State(s, dist[s], parent[s]));

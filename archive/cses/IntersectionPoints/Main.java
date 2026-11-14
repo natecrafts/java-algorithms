@@ -1,13 +1,10 @@
-import java.io.PrintWriter;
 import java.io.IOException;
-import java.io.BufferedReader;
 import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.util.Arrays;
+import java.io.PrintWriter;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Random;
-import java.util.StringTokenizer;
 
 public class Main {
     static class Solver {
@@ -34,20 +31,22 @@ public class Main {
                 int y1 = segments[i][1];
                 int x2 = segments[i][2];
                 int y2 = segments[i][3];
-                if (x1 == x2) {  // vertical
+                if (x1 == x2) { // vertical
                     int yy1 = yCompressor.getIndex(y1);
                     int yy2 = yCompressor.getIndex(y2);
                     events.add(new Event(x1, yy1, yy2, EventType.VER));
-                } else if (y1 == y2) {  // horizontal
+                } else if (y1 == y2) { // horizontal
                     int yy = yCompressor.getIndex(y1);
                     events.add(new Event(x1, yy, yy, EventType.HOR_START));
                     events.add(new Event(x2, yy, yy, EventType.HOR_END));
                 } else throw new RuntimeException();
             }
 
-            Collections.sort(events, (e1, e2) -> {
-                return Integer.compare(e1.x, e2.x);
-            });
+            Collections.sort(
+                    events,
+                    (e1, e2) -> {
+                        return Integer.compare(e1.x, e2.x);
+                    });
 
             /// FenwickTree t = new FenwickTree(yCompressor.length);
             IntervalTree t = new IntervalTree(yCompressor.length, 0);

@@ -1,15 +1,7 @@
-import java.io.OutputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.OutputStream;
 import java.io.PrintWriter;
-import java.io.BufferedWriter;
-import java.io.Writer;
-import java.io.OutputStreamWriter;
-import java.util.InputMismatchException;
 import java.util.Arrays;
-import java.io.IOException;
-import java.io.InputStream;
 
 public class Main {
     static class Solver {
@@ -67,17 +59,20 @@ public class Main {
         private int[] parent;
         private int[] left;
         private int[] right;
-        private boolean[] red;     // true=RED, false=BLACK
-        private int[] freeNext;    // free-list links
+        private boolean[] red; // true=RED, false=BLACK
+        private int[] freeNext; // free-list links
 
         private int root = -1;
-        private int size = 0;          // live nodes
-        private int nextIndex = 0;     // next unused index at the "end"
-        private int freeHead = -1;     // top of free-list
+        private int size = 0; // live nodes
+        private int nextIndex = 0; // next unused index at the "end"
+        private int freeHead = -1; // top of free-list
         private int capacity;
 
         // ---- construction ----
-        public RedBlackTree() { this(16); }
+        public RedBlackTree() {
+            this(16);
+        }
+
         public RedBlackTree(int initialCapacity) {
             if (initialCapacity < 1) initialCapacity = 1;
             capacity = Integer.highestOneBit(initialCapacity - 1) << 1;
@@ -85,11 +80,18 @@ public class Main {
         }
 
         // ---- public API ----
-        public int size() { return size; }
-        public boolean isEmpty() { return size == 0; }
+        public int size() {
+            return size;
+        }
+
+        public boolean isEmpty() {
+            return size == 0;
+        }
 
         /** Returns true if the key exists. */
-        public boolean containsKey(int key) { return findNode(key) != -1; }
+        public boolean containsKey(int key) {
+            return findNode(key) != -1;
+        }
 
         /** Get value or throw if missing. Use getOrDefault if you prefer. */
         public int get(int key) {
@@ -128,7 +130,8 @@ public class Main {
             }
             int z = newNode(key, value);
             parent[z] = y;
-            if (key < keys[y]) left[y] = z; else right[y] = z;
+            if (key < keys[y]) left[y] = z;
+            else right[y] = z;
 
             insertFixup(z);
             size++;
@@ -145,7 +148,7 @@ public class Main {
         }
 
         /** In-order visitor. */
-        public void forEach(java.util.function.BiConsumer<Integer,Integer> action) {
+        public void forEach(java.util.function.BiConsumer<Integer, Integer> action) {
             int cur = firstNode();
             while (cur != -1) {
                 action.accept(keys[cur], values[cur]);
@@ -382,8 +385,13 @@ public class Main {
         }
 
         // ---- helpers ----
-        private boolean isRed(int i) { return i != -1 && red[i]; }
-        private boolean isBlack(int i) { return i == -1 || !red[i]; }
+        private boolean isRed(int i) {
+            return i != -1 && red[i];
+        }
+
+        private boolean isBlack(int i) {
+            return i == -1 || !red[i];
+        }
 
         private int minimum(int x) {
             while (left[x] != -1) x = left[x];
@@ -398,7 +406,8 @@ public class Main {
             }
             int y = parent[x];
             while (y != -1 && x == right[y]) {
-                x = y; y = parent[y];
+                x = y;
+                y = parent[y];
             }
             return y;
         }
@@ -465,9 +474,9 @@ public class Main {
             keys = Arrays.copyOf(keys, newCap);
             values = Arrays.copyOf(values, newCap);
             parent = growAndFill(parent, newCap, -1);
-            left   = growAndFill(left,   newCap, -1);
-            right  = growAndFill(right,  newCap, -1);
-            red    = Arrays.copyOf(red, newCap);
+            left = growAndFill(left, newCap, -1);
+            right = growAndFill(right, newCap, -1);
+            red = Arrays.copyOf(red, newCap);
             freeNext = growAndFill(freeNext, newCap, -1);
             capacity = newCap;
         }

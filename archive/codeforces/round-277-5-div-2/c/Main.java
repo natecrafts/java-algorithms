@@ -1,20 +1,10 @@
 import java.io.BufferedReader;
+import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
-import java.io.IOException;
 import java.io.PrintWriter;
-import java.util.ArrayDeque;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.PriorityQueue;
 import java.util.Random;
 import java.util.StringTokenizer;
-import java.util.TreeMap;
-import java.util.TreeSet;
 
 public class Main {
     static final boolean MULTITEST = false;
@@ -28,7 +18,7 @@ public class Main {
     static int[] getMin(int n, int s) {
         if (s == 0) {
             if (n == 1) {
-                return new int[]{0};
+                return new int[] {0};
             }
             return null;
         }
@@ -58,7 +48,7 @@ public class Main {
     static int[] getMax(int n, int s) {
         if (s == 0) {
             if (n == 1) {
-                return new int[]{0};
+                return new int[] {0};
             }
             return null;
         }

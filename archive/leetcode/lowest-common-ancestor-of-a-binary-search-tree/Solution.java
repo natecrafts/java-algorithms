@@ -13,7 +13,6 @@
  *     }
  * }
  */
-
 class Solution {
     public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
         if (p == q) return p;
@@ -36,4 +35,3 @@ class Solution {
         return a;
     }
 }
-

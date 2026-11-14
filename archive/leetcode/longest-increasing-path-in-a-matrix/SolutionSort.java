@@ -5,14 +5,16 @@ class Solution {
         int[][] cells = new int[n * m][];
         for (int i = 0; i < n; i++) {
             for (int j = 0; j < m; j++) {
-                cells[i * m + j] = new int[]{i, j};
+                cells[i * m + j] = new int[] {i, j};
             }
         }
-        Arrays.sort(cells, (int[] xc, int[] yc) -> {
-            int x = matrix[xc[0]][xc[1]];
-            int y = matrix[yc[0]][yc[1]];
-            return Integer.compare(x, y);
-        });
+        Arrays.sort(
+                cells,
+                (int[] xc, int[] yc) -> {
+                    int x = matrix[xc[0]][xc[1]];
+                    int y = matrix[yc[0]][yc[1]];
+                    return Integer.compare(x, y);
+                });
         int[][] dp = new int[n][m];
         for (int i = 0; i < n; i++) {
             Arrays.fill(dp[i], 1);
