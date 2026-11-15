@@ -1,4 +1,4 @@
-package io.github.nathanwn.io;
+package com.natecrafts.io;
 
 import java.io.IOException;
 import java.io.InputStream;

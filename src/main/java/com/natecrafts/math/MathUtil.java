@@ -1,4 +1,4 @@
-package io.github.nathanwn.math;
+package com.natecrafts.math;
 
 public class MathUtil {
     public static int gcd(int a, int b) {

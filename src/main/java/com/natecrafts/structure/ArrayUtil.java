@@ -1,4 +1,4 @@
-package io.github.nathanwn.structure;
+package com.natecrafts.structure;
 
 import java.util.Arrays;
 import java.util.Random;

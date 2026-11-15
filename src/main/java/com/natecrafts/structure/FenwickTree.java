@@ -1,4 +1,4 @@
-package io.github.nathanwn.structure;
+package com.natecrafts.structure;
 
 public class FenwickTree {
     int n;

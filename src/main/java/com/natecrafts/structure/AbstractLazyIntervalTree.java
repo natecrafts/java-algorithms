@@ -1,26 +1,41 @@
-package io.github.nathanwn.structure;
+package com.natecrafts.structure;
 
 import java.util.Arrays;
 
-public abstract class AbstractSimpleIntervalTree {
+public abstract class AbstractLazyIntervalTree {
     int n;
-    long[] t;
+    public long[] t;
+    public long[] z;
+    boolean[] lazy;
     long defaultValue;
 
     public abstract long merge(long leftVal, long rightVal);
 
-    public abstract void updateNode(int node, int val);
+    public abstract void updateNode(int node, long val);
 
-    AbstractSimpleIntervalTree(int[] a, long defaultValue) {
+    void pushDown(int node) {
+        if (lazy[node]) {
+            updateNode(left(node), z[node]);
+            updateNode(right(node), z[node]);
+            z[node] = defaultValue;
+            lazy[node] = false;
+            lazy[left(node)] = true;
+            lazy[right(node)] = true;
+        }
+    }
+
+    public AbstractLazyIntervalTree(int[] a, long defaultValue) {
         this(a.length, defaultValue);
         build(a);
     }
 
-    AbstractSimpleIntervalTree(int len, long defaultValue) {
+    public AbstractLazyIntervalTree(int len, long defaultValue) {
         this.defaultValue = defaultValue;
         n = 1;
         while (n < len) n <<= 1;
         t = new long[2 * n];
+        z = new long[2 * n];
+        lazy = new boolean[2 * n];
         if (defaultValue != 0) {
             Arrays.fill(t, defaultValue);
         }
@@ -50,31 +65,34 @@ public abstract class AbstractSimpleIntervalTree {
         if (to < nodeFrom || nodeTo < from) {
             return defaultValue;
         }
-        int mid = (nodeFrom + nodeTo) / 2;
+        pushDown(node);
+        int mid = nodeFrom + ((nodeTo - nodeFrom) >> 1);
         long leftVal = query(from, to, left(node), nodeFrom, mid);
         long rightVal = query(from, to, right(node), mid + 1, nodeTo);
         return merge(leftVal, rightVal);
     }
 
-    long query(int from, int to) {
+    public long query(int from, int to) {
         return query(from, to, 1, 0, n - 1);
     }
 
-    void update(int pos, int val, int node, int nodeFrom, int nodeTo) {
-        if (nodeFrom == nodeTo) {
+    void update(int from, int to, int val, int node, int nodeFrom, int nodeTo) {
+        if (from <= nodeFrom && nodeTo <= to) {
             updateNode(node, val);
+            lazy[node] = true;
             return;
         }
-        int mid = (nodeFrom + nodeTo) / 2;
-        if (pos <= mid) {
-            update(pos, val, left(node), nodeFrom, mid);
-        } else {
-            update(pos, val, right(node), mid + 1, nodeTo);
+        if (to < nodeFrom || nodeTo < from) {
+            return;
         }
+        pushDown(node);
+        int mid = nodeFrom + ((nodeTo - nodeFrom) >> 1);
+        update(from, to, val, left(node), nodeFrom, mid);
+        update(from, to, val, right(node), mid + 1, nodeTo);
         t[node] = merge(t[left(node)], t[right(node)]);
     }
 
-    void update(int pos, int val) {
-        update(pos, val, 1, 0, n - 1);
+    public void update(int from, int to, int val) {
+        update(from, to, val, 1, 0, n - 1);
     }
 }

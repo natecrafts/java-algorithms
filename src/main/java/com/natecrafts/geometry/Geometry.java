@@ -1,4 +1,4 @@
-package io.github.nathanwn.geometry;
+package com.natecrafts.geometry;
 
 public class Geometry {
     /**

@@ -1,4 +1,4 @@
-package io.github.nathanwn.string;
+package com.natecrafts.string;
 
 public class KMP {
     public static int[] calcPrefixFunction(char[] s) {

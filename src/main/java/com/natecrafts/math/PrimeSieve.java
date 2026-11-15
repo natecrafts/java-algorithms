@@ -1,6 +1,6 @@
-package io.github.nathanwn.math;
+package com.natecrafts.math;
 
-import io.github.nathanwn.structure.IntList;
+import com.natecrafts.structure.IntList;
 
 import java.util.Arrays;
 
