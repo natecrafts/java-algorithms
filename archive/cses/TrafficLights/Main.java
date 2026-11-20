@@ -1,11 +1,21 @@
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.PrintWriter;
+import java.io.OutputStream;
 import java.util.Arrays;
 
 public class Main {
     static class Solver {
-        void solve(InputReader in, PrintWriter out) {
+        InputStream inStream;
+        OutputStream outStream;
+
+        Solver(InputStream inStream, OutputStream outStream) {
+            this.inStream = inStream;
+            this.outStream = outStream;
+        }
+
+        void solve() {
+            InputReader in = new InputReader(inStream);
+            OutputWriter out = new OutputWriter(outStream);
             int streetLength = in.nextInt();
             int n = in.nextInt();
             int[] lights = new int[n];
@@ -18,7 +28,6 @@ public class Main {
             lengthCount.put(streetLength, 1);
             pos.put(0, nilVal);
             pos.put(streetLength, nilVal);
-            StringBuilder outBuf = new StringBuilder();
             int curMaxLength = streetLength;
             for (int i = 0; i < lights.length; i++) {
                 int light = lights[i];
@@ -44,18 +53,18 @@ public class Main {
                 } else {
                     lengthCount.put(totalLength, totalLengthCount - 1);
                 }
-                outBuf.append(curMaxLength).append(" ");
+                out.print(curMaxLength);
+                out.print(' ');
             }
-            out.println(outBuf);
+            out.print('\n');
+            out.close();
         }
     }
 
     static class RedBlackTree {
-        // ---- external data ----
         public int[] keys;
         public int[] values;
 
-        // ---- internal structure ----
         private int[] parent;
         private int[] left;
         private int[] right;
@@ -68,7 +77,6 @@ public class Main {
         private int freeHead = -1; // top of free-list
         private int capacity;
 
-        // ---- construction ----
         public RedBlackTree() {
             this(16);
         }
@@ -79,7 +87,6 @@ public class Main {
             allocArrays(capacity);
         }
 
-        // ---- public API ----
         public int size() {
             return size;
         }
@@ -191,8 +198,6 @@ public class Main {
             }
             return ans;
         }
-
-        // ---- core internals ----
 
         private int findNode(int key) {
             int x = root;
@@ -384,7 +389,6 @@ public class Main {
             parent[x] = y;
         }
 
-        // ---- helpers ----
         private boolean isRed(int i) {
             return i != -1 && red[i];
         }
@@ -648,11 +652,108 @@ public class Main {
         }
     }
 
+    static class OutputWriter {
+        OutputStream stream;
+        byte[] buf;
+        int ptr;
+
+        OutputWriter(OutputStream stream) {
+            this.stream = stream;
+            this.buf = new byte[65536];
+            this.ptr = 0;
+        }
+
+        void print(long x) {
+            // NOTE: A long is at most 20 bytes (including the sign).
+            // Flush buf if buf has less than 20 empty bytes left.
+            if (ptr + 20 > buf.length) {
+                flushBuf();
+            }
+            boolean neg = x < 0;
+            if (!neg) {
+                // NOTE: Make x negative instead of positive.
+                // This is to avoid the special case of
+                // LONG.MIN_VALUE causing an overflow if converted
+                // to its positive absolute value.
+                x = -x;
+            } else {
+                buf[ptr++] = '-';
+            }
+            int offset = ptr;
+            int size = 0;
+            // NOTE: Use a do-while here to handle the x == 0 case.
+            do {
+                // NOTE: Use - here because x % 10 is negative.
+                byte b = (byte) ('0' - (x % 10));
+                x /= 10;
+                buf[offset + size] = b;
+                size++;
+            } while (x != 0);
+            for (int i = 0; i < (size >> 1); i++) {
+                int j = size - i - 1;
+                int oi = offset + i;
+                int oj = offset + j;
+                byte b = buf[oi];
+                buf[oi] = buf[oj];
+                buf[oj] = b;
+            }
+            ptr += size;
+        }
+
+        void print(char c) {
+            if (ptr == buf.length) {
+                flushBuf();
+            }
+            buf[ptr++] = (byte) c;
+        }
+
+        void print(String s) {
+            int n = s.length();
+            int i = 0;
+            while (i < n) {
+                if (ptr == buf.length) {
+                    flushBuf();
+                }
+                int copySize = Math.min(buf.length - ptr, n - i);
+                for (int j = 0; j < copySize; j++) {
+                    buf[ptr++] = (byte) s.charAt(i + j);
+                }
+                i += copySize;
+            }
+        }
+
+        void flushBuf() {
+            try {
+                stream.write(buf, 0, ptr);
+                ptr = 0;
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }
+
+        void flush() {
+            // Flush both this writer's own buffer and the output stream's
+            // internal buffer.
+            flushBuf();
+            try {
+                stream.flush();
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }
+
+        void close() {
+            flushBuf();
+            try {
+                stream.close();
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }
+    }
+
     public static void main(String[] args) {
-        InputReader in = new InputReader(System.in);
-        PrintWriter out = new PrintWriter(System.out);
-        Solver solver = new Solver();
-        solver.solve(in, out);
-        out.close();
+        Solver solver = new Solver(System.in, System.out);
+        solver.solve();
     }
 }

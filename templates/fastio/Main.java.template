@@ -1,16 +1,25 @@
-import java.io.PrintWriter;
+import java.io.BufferedOutputStream;
 import java.io.IOException;
-import java.io.BufferedReader;
 import java.io.InputStream;
-import java.io.InputStreamReader;
+import java.io.OutputStream;
 import java.util.Arrays;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.StringTokenizer;
 
 public class Main {
     static class Solver {
-        void solve(InputReader in, PrintWriter out) {
+        InputReader in;
+        OutputWriter out;
+
+        Solver(InputStream inStream, OutputStream outStream) {
+            this.in = new InputReader(inStream);
+            this.out = new OutputWriter(outStream);
+        }
+
+        void run() {
+            solve();
+            out.close();
+        }
+
+        void solve() {
 
         }
     }
@@ -174,11 +183,108 @@ public class Main {
         }
     }
 
+    static class OutputWriter {
+        OutputStream stream;
+        byte[] buf;
+        int ptr;
+
+        OutputWriter(OutputStream stream) {
+            this.stream = stream;
+            this.buf = new byte[65536];
+            this.ptr = 0;
+        }
+
+        void print(long x) {
+            // NOTE: A long is at most 20 bytes (including the sign).
+            // Flush buf if buf has less than 20 empty bytes left.
+            if (ptr + 20 > buf.length) {
+                flushBuf();
+            }
+            boolean neg = x < 0;
+            if (!neg) {
+                // NOTE: Make x negative instead of positive.
+                // This is to avoid the special case of
+                // LONG.MIN_VALUE causing an overflow if converted
+                // to its positive absolute value.
+                x = -x;
+            } else {
+                buf[ptr++] = '-';
+            }
+            int offset = ptr;
+            int size = 0;
+            // NOTE: Use a do-while here to handle the x == 0 case.
+            do {
+                // NOTE: Use - here because x % 10 is negative.
+                byte b = (byte) ('0' - (x % 10));
+                x /= 10;
+                buf[offset + size] = b;
+                size++;
+            } while (x != 0);
+            for (int i = 0; i < (size >> 1); i++) {
+                int j = size - i - 1;
+                int oi = offset + i;
+                int oj = offset + j;
+                byte b = buf[oi];
+                buf[oi] = buf[oj];
+                buf[oj] = b;
+            }
+            ptr += size;
+        }
+
+        void print(char c) {
+            if (ptr == buf.length) {
+                flushBuf();
+            }
+            buf[ptr++] = (byte) c;
+        }
+
+        void print(String s) {
+            int n = s.length();
+            int i = 0;
+            while (i < n) {
+                if (ptr == buf.length) {
+                    flushBuf();
+                }
+                int copySize = Math.min(buf.length - ptr, n - i);
+                for (int j = 0; j < copySize; j++) {
+                    buf[ptr++] = (byte) s.charAt(i + j);
+                }
+                i += copySize;
+            }
+        }
+
+        void flushBuf() {
+            try {
+                stream.write(buf, 0, ptr);
+                ptr = 0;
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }
+
+        void flush() {
+            // Flush both this writer's own buffer and the output stream's
+            // internal buffer.
+            flushBuf();
+            try {
+                stream.flush();
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }
+
+        void close() {
+            flushBuf();
+            try {
+                stream.close();
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }
+    }
+
     public static void main(String[] args) {
-        InputReader in = new InputReader(System.in);
-        PrintWriter out = new PrintWriter(System.out);
-        Solver solver = new Solver();
-        solver.solve(in, out);
-        out.close();
+        Solver solver = new Solver(System.in, System.out);
+        solver.run();
     }
 }
