@@ -4,8 +4,8 @@ import java.io.IOException;
 import java.io.InputStream;
 
 public class InputReader {
-    private InputStream stream;
-    private byte[] buf = new byte[65536];
+    private final InputStream stream;
+    private final byte[] buf = new byte[65536];
     private int curChar;
     private int numChars;
 
@@ -40,7 +40,7 @@ public class InputReader {
             try {
                 numChars = stream.read(buf);
             } catch (IOException e) {
-                return -1;
+                throw new RuntimeException();
             }
             if (numChars <= 0) {
                 return -1;
@@ -81,6 +81,8 @@ public class InputReader {
         int sgn = 1;
         if (c == '-') {
             sgn = -1;
+            c = get();
+        } else if (c == '+') {
             c = get();
         }
         int res = 0;
@@ -130,7 +132,7 @@ public class InputReader {
         double res = 0;
         while (!isWhitespace(c) && c != '.') {
             if (c == 'e' || c == 'E') {
-                return res * Math.pow(10, nextInt());
+                return res * Math.pow(10, nextInt()) * sgn;
             }
             if (c < '0' || c > '9') {
                 throw new RuntimeException();
@@ -144,7 +146,7 @@ public class InputReader {
             double m = 1;
             while (!isWhitespace(c)) {
                 if (c == 'e' || c == 'E') {
-                    return res * Math.pow(10, nextInt());
+                    return res * Math.pow(10, nextInt()) * sgn;
                 }
                 if (c < '0' || c > '9') {
                     throw new RuntimeException();

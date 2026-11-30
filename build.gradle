@@ -1,7 +1,29 @@
 plugins {
     id 'java'
+    id 'jacoco'
+}
+
+repositories {
+    mavenCentral()
 }
 
 dependencies {
-    implementation files('./lib/CHelper-4.6.0.jar')
+    implementation files('./lib/CHelper-4.7.0.jar')
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.14.5'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+def coverageEnabled = providers.gradleProperty('coverage').isPresent()
+
+tasks.named('test') {
+    useJUnitPlatform()
+
+    jacoco {
+        enabled = coverageEnabled
+    }
+}
+
+tasks.named('jacocoTestReport') {
+    dependsOn tasks.named('test')
+    onlyIf('Coverage is enabled with -Pcoverage') { coverageEnabled }
 }
