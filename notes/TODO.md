@@ -1,3 +1,12 @@
-https://codeforces.com/problemset/problem/862/B
-https://acm.timus.ru/problem.aspx?space=1&num=1146
-https://atcoder.jp/contests/abc394/tasks/abc394_e
+- https://acm.timus.ru/problem.aspx?space=1&num=1146
+- https://atcoder.jp/contests/abc394/tasks/abc394_e
+- https://atcoder.jp/contests/abc417/tasks/abc417_e
+- https://codeforces.com/problemset/problem/954/D
+- https://codeforces.com/problemset/problem/1059/C
+- https://codeforces.com/problemset/problem/915/C
+- https://codeforces.com/problemset/problem/813/C
+- https://codeforces.com/problemset/problem/435/B
+- https://codeforces.com/problemset/problem/786/B
+- https://codeforces.com/problemset/problem/557/B
+- https://codeforces.com/problemset/problem/760/B
+- https://codeforces.com/problemset/problem/455/B
